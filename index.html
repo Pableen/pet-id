@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐾 PET-ID | RIN - COBAEJ 20 🐾</title>
+    <meta name="description" content="Placa inteligente NFC para mascotas - COBAEJ Plantel 20">
+    
+    <!-- PWA: App Manifest (descarga y pega el JSON abajo en manifest.json) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#001f3f">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 15px;
+        }
+        
+        /* CONTENEDOR PRINCIPAL */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            color: #001f3f;
+            border-radius: 25px;
+            padding: 30px 25px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* BORDES DECORATIVOS INSTITUCIONALES */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #FFD700 0%, #E91E63 50%, #FFD700 100%);
+        }
+        
+        /* ESPACIO PARA LOGOS */
+        .header-logos {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+        
+        .logo-pet {
+            width: 80px;
+            height: 80px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+            border: 2px dashed #E91E63;
+        }
+        
+        .logo-cobaej {
+            width: 80px;
+            height: 80px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #666;
+            border: 2px dashed #FFD700;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        /* TÍTULO */
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #001f3f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .project-name {
+            color: #E91E63;
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        /* FOTO DE MASCOTA */
+        .pet-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #FFD700;
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, #001f3f, #E91E63);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            object-fit: cover;
+        }
+        
+        /* NOMBRE MASCOTA */
+        .pet-name {
+            font-size: 32px;
+            font-weight: bold;
+            color: #001f3f;
+            margin-bottom: 5px;
+        }
+        
+        .pet-species {
+            font-size: 16px;
+            color: #E91E63;
+            margin-bottom: 25px;
+        }
+        
+        /* DATOS DEL DUEÑO */
+        .owner-info {
+            background: linear-gradient(135deg, #001f3f, #003366);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .owner-info h3 {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0;
+            font-size: 18px;
+        }
+        
+        .contact-item strong {
+            color: #FFD700;
+        }
+        
+        /* BOTÓN LLAMAR */
+        .call-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD700, #FFA000);
+            color: #001f3f;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.3s;
+        }
+        
+        .call-button:active {
+            transform: scale(0.95);
+        }
+        
+        /* INFORMACIÓN MÉDICA */
+        .medical-info {
+            background: rgba(233, 30, 99, 0.1);
+            border: 2px solid #E91E63;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .medical-info h4 {
+            color: #E91E63;
+            margin-bottom: 10px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* FOOTER ECOLÓGICO */
+        .eco-footer {
+            background: #001f3f;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 25px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .hashtags {
+            color: #FFD700;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+        
+        /* MENSAJE GRATITUD */
+        .gratitude {
+            font-size: 18px;
+            color: #E91E63;
+            font-weight: 600;
+            margin: 25px 0 15px;
+            font-style: italic;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 480px) {
+            .card {
+                padding: 25px 20px;
+            }
+            
+            .pet-name {
+                font-size: 28px;
+            }
+            
+            .call-button {
+                font-size: 16px;
+                padding: 12px 25px;
+            }
+        }
+        
+        /* ANIMACIÓN CARGA */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- ESPACIO PARA LOGOS - REEMPLAZA CON TUS IMÁGENES -->
+        <div class="header-logos">
+            <div class="logo-pet">
+                <img src="pet.jpg" alt="PET 2 PET"> 
+                
+            </div>
+            <div style="flex: 1;">
+                <h1 class="title">🐾 PET-ID 🐾</h1>
+                <p class="project-name">Proyecto "PET 2 PET" ♻️</p>
+            </div>
+            <div class="logo-cobaej">
+                <img src="coba.png" alt="COBAEJ 20"> 
+                
+            </div>
+        </div>
+        
+        <!-- FOTO DE LA MASCOTA -->
+        <img src="rin.JPG" class="pet-photo" alt="RIN">
+        
+        <!-- NOMBRE Y ESPECIE -->
+        <h2 class="pet-name">RIN</h2>
+        <p class="pet-species">Perro - Snowzer - 3 años</p>
+        
+        <!-- DATOS DEL DUEÑO -->
+        <div class="owner-info">
+            <h3>🚨 Si me encontraste, contacta a mi dueño:</h3>
+            <div class="contact-item">
+                <span>👤</span>
+                <div>
+                    <strong>Dueño:</strong><br>
+                    Juan Pablo Romero Sánchez
+                </div>
+            </div>
+            <div class="contact-item">
+                <span>📞</span>
+                <div>
+                    <strong>Teléfono:</strong><br>
+                    388 101 5186
+                </div>
+            </div>
+            <div class="contact-item">
+                <span>📍</span>
+                <div>
+                    <strong>Dirección:</strong><br>
+                    Col. Centro, Talpa de Allende
+                </div>
+            </div>
+        </div>
+        
+        <!-- BOTÓN LLAMAR DIRECTO -->
+        <a href="tel:3881015186" class="call-button">
+            📲 LLAMAR AHORA
+        </a>
+        
+        <!-- INFORMACIÓN MÉDICA IMPORTANTE -->
+        <div class="medical-info">
+            <h4>🏥 Información Médica</h4>
+            <p><strong>Vacunas:</strong> Al día ( última: Rabia - Oct 2024 )</p>
+            <p><strong>Alergias:</strong> Ninguna conocida</p>
+            <p><strong>Enfermedades:</strong> Ninguna</p>
+            <p><strong>Notas:</strong> Es muy amigable, no muerde</p>
+        </div>
+        
+        <!-- MENSAJE DE GRATITUD -->
+        <p class="gratitude">💚 ¡Gracias por cuidar de mí! 💚</p>
+        
+        <!-- FOOTER ECOLÓGICO -->
+        <div class="eco-footer">
+            <p>♻️ Esta placa fue hecha con plástico reciclado y tecnología NFC por estudiantes del COBAEJ Plantel 20 Talpa de Allende, para ayudar al medio ambiente y promover la tenencia responsable.</p>
+            <p class="hashtags">#ReciclaConCausa #COBAEJ20 #Pet2Pet #TecnologíaConPropósito</p>
+        </div>
+    </div>
+    
+    <!-- SERVICE WORKER para modo OFFLINE (PWA) -->
+    <script>
+        // Copia este código en un archivo llamado 'sw.js' en la misma carpeta
+        const CACHE_NAME = 'pet-id-v1';
+        const urlsToCache = ['/', '/index.html'];
+        
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').then(() => {
+                console.log('Service Worker registrado');
+            });
+        }
+    </script>
+</body>
+</html>
